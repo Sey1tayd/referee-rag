@@ -43,23 +43,23 @@ def _bm25_query(query_text, doc_types=None, size=50):
 
 
 def _knn_query(vector, doc_types=None, size=50):
-    knn = {
-        "field": "embedding",
-        "query_vector": vector,
-        "k": size,
-        "num_candidates": max(size * 4, 100),
-    }
+    # OpenSearch's kNN plugin nests the vector query under `query.knn.<field>`
+    # (unlike Elasticsearch 8's top-level `knn` search parameter). There's no
+    # direct `num_candidates` oversampling knob here -- ef_search covers that
+    # role, and the index's small size (a few hundred chunks) makes the
+    # default plenty accurate.
+    knn_clause = {"vector": vector, "k": size}
     if doc_types:
-        knn["filter"] = {"terms": {"doc_type": list(doc_types)}}
-    return {"knn": knn, "size": size, "_source": SOURCE_FIELDS}
+        knn_clause["filter"] = {"terms": {"doc_type": list(doc_types)}}
+    return {"query": {"knn": {"embedding": knn_clause}}, "size": size, "_source": SOURCE_FIELDS}
 
 
 def _run(body):
     try:
-        res = es_index.client().search(index=es_index.index_name(), **body)
+        res = es_index.client().search(index=es_index.index_name(), body=body)
         return res["hits"]["hits"]
-    except Exception as exc:  # index missing, ES down, mapping mismatch
-        log.warning("Elasticsearch search failed: %s", exc)
+    except Exception as exc:  # index missing, cluster down, mapping mismatch
+        log.warning("Search failed: %s", exc)
         return []
 
 
@@ -95,7 +95,7 @@ def search(queries, doc_types=None, top_k=None):
     # One liveness check up front. Otherwise every query x every channel pays
     # its own connection timeout and the request appears to hang.
     if not es_index.ping():
-        log.warning("Elasticsearch unreachable at %s; returning no hits.", settings.ES["url"])
+        log.warning("Search cluster unreachable at %s; returning no hits.", settings.ES["url"])
         return []
 
     cfg = settings.RETRIEVAL

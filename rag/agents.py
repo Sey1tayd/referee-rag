@@ -100,7 +100,9 @@ def verdict(event_text, plan_data, hits, context=None):
         # schema (coklu_durum_analizi / uygulama_sirasi / oyunun_yeniden_baslamasi),
         # and the small models this project targets are verbose in Turkish --
         # a tight budget here just means the JSON gets cut off mid-object.
-        data = llm.chat_json(messages, max_tokens=2600)
+        # Kept well under free-tier TPM ceilings (e.g. Groq's 8000 tok/min on
+        # `on_demand`): see RETRIEVAL_TOP_K and LLM_REASONING_EFFORT in .env.
+        data = llm.chat_json(messages, max_tokens=3600)
     except llm.LLMError as exc:
         log.warning("Verdict agent failed: %s", exc)
         return {

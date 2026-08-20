@@ -1,15 +1,19 @@
-"""Elasticsearch client + index definition.
+"""OpenSearch client + index definition.
 
 One index holds both the BM25 side (Turkish-analyzed text) and the vector side
-(dense_vector with HNSW). Hybrid fusion happens in Python (see retrieval.py)
-because Elasticsearch's built-in `rrf` retriever is a licensed feature -- doing
-it ourselves keeps this running on the free basic license.
+(knn_vector with HNSW). Hybrid fusion happens in Python (see retrieval.py)
+so it works the same whether the cluster is a licensed Elasticsearch feature
+or not -- and because we target OpenSearch specifically: the free hosted tier
+this project runs on (Bonsai's sandbox) serves OpenSearch, and the official
+elasticsearch-py v8 client refuses to talk to a non-Elastic-branded server
+(UnsupportedProductError). OpenSearch's query DSL is close enough to ES 7.x
+that BM25 queries are unchanged; only the kNN query shape differs.
 """
 
 import time
 
 from django.conf import settings
-from elasticsearch import Elasticsearch
+from opensearchpy import OpenSearch
 
 _client = None
 
@@ -18,18 +22,18 @@ def client():
     global _client
     if _client is None:
         cfg = settings.ES
-        # Without these, a dead ES node sends elasticsearch-py into an
-        # exponential-backoff retry storm: a single page load stacks ~10
-        # searches x 30s of retries and appears to hang. Fail fast instead --
-        # retrieval.py already degrades gracefully on an empty result.
+        # Without these, a dead node sends the client into an exponential-
+        # backoff retry storm: a single page load stacks ~10 searches x 30s
+        # of retries and appears to hang. Fail fast instead -- retrieval.py
+        # already degrades gracefully on an empty result.
         kwargs = {
-            "request_timeout": 20,
+            "timeout": 20,
             "max_retries": 0,
             "retry_on_timeout": False,
         }
         if cfg.get("username"):
-            kwargs["basic_auth"] = (cfg["username"], cfg["password"] or "")
-        _client = Elasticsearch(cfg["url"], **kwargs)
+            kwargs["http_auth"] = (cfg["username"], cfg["password"] or "")
+        _client = OpenSearch(hosts=[cfg["url"]], **kwargs)
     return _client
 
 
@@ -40,6 +44,7 @@ def index_name():
 def index_body():
     return {
         "settings": {
+            "index": {"knn": True},
             "number_of_shards": 1,
             "number_of_replicas": 0,
             "analysis": {
@@ -83,10 +88,17 @@ def index_body():
                 "page": {"type": "integer"},
                 "position": {"type": "integer"},
                 "embedding": {
-                    "type": "dense_vector",
-                    "dims": settings.EMBED["dims"],
-                    "index": True,
-                    "similarity": "cosine",
+                    "type": "knn_vector",
+                    "dimension": settings.EMBED["dims"],
+                    "method": {
+                        "name": "hnsw",
+                        "space_type": "cosinesimil",
+                        # Pure-Lucene engine: no extra native library, and it's
+                        # the one that supports efficient filtered kNN (used to
+                        # scope a search to doc_type) on OpenSearch 2.4+.
+                        "engine": "lucene",
+                        "parameters": {"ef_construction": 128, "m": 16},
+                    },
                 },
             }
         },
@@ -101,13 +113,13 @@ def create_index(recreate=False):
         es.indices.delete(index=name)
         exists = False
     if not exists:
-        es.indices.create(index=name, **index_body())
+        es.indices.create(index=name, body=index_body())
         return "created"
     return "exists"
 
 
 _ping_cache = {"checked_at": 0.0, "alive": False}
-PING_TTL = 5  # short, so the UI notices ES coming up without a restart
+PING_TTL = 5  # short, so the UI notices the cluster coming up without a restart
 
 
 def ping(timeout=2, use_cache=True):
@@ -118,7 +130,7 @@ def ping(timeout=2, use_cache=True):
     if use_cache and now - _ping_cache["checked_at"] < PING_TTL:
         return _ping_cache["alive"]
     try:
-        alive = bool(client().options(request_timeout=timeout).ping())
+        alive = bool(client().ping(request_timeout=timeout))
     except Exception:
         alive = False
     _ping_cache.update(checked_at=now, alive=alive)

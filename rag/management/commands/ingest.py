@@ -25,7 +25,7 @@ def read_text(path):
 
 
 class Command(BaseCommand):
-    help = "Bir belgeyi parcalara ayirip Elasticsearch'e indeksle (PDF / TXT / MD)."
+    help = "Bir belgeyi parcalara ayirip OpenSearch'e indeksle (PDF / TXT / MD)."
 
     def add_arguments(self, parser):
         parser.add_argument("path", help="Belge yolu (.pdf, .txt, .md)")

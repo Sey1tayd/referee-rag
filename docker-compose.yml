@@ -1,19 +1,21 @@
 services:
-  elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
-    container_name: dys-es
+  opensearch:
+    image: opensearchproject/opensearch:2.19.2
+    container_name: dys-opensearch
     environment:
       - discovery.type=single-node
-      - xpack.security.enabled=false
-      - xpack.security.http.ssl.enabled=false
-      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - plugins.security.disabled=true
+      - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
       - bootstrap.memory_lock=true
+      # OpenSearch refuses to start without a "strong" admin password even
+      # with the security plugin disabled; only matters for container boot.
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=Dys!Local1234
     ulimits:
       memlock: { soft: -1, hard: -1 }
     ports:
       - "9200:9200"
     volumes:
-      - esdata:/usr/share/elasticsearch/data
+      - osdata:/usr/share/opensearch/data
     healthcheck:
       test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
       interval: 10s
@@ -21,4 +23,4 @@ services:
       retries: 12
 
 volumes:
-  esdata:
+  osdata:

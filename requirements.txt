@@ -4,9 +4,15 @@ python-dotenv>=1.0
 whitenoise>=6.7
 gunicorn>=22.0
 dj-database-url>=2.2
+psycopg[binary]>=3.2
 
 # --- search ---
-elasticsearch>=8.15,<9
+# OpenSearch, not Elasticsearch: the free-tier hosted option (Bonsai sandbox)
+# serves OpenSearch, and elasticsearch-py v8 hard-refuses to talk to it
+# (UnsupportedProductError). OpenSearch's REST API/query DSL is close enough
+# to ES 7.x that BM25 is unchanged; only the kNN query shape differs (see
+# rag/es_index.py, rag/retrieval.py).
+opensearch-py>=2.6,<3
 
 # --- embeddings (CPU) ---
 # On Windows/Linux, install the CPU-only torch wheel first to avoid a ~2.5GB CUDA download:

@@ -6,8 +6,8 @@
   <span style="font-size: 16px;">⚠️</span>
   <div>
     {% if not status.es_up %}
-      <strong>Arama Motoru (Elasticsearch) Çalışmıyor:</strong>
-      <code>docker compose up -d elasticsearch</code> komutu ile servisi başlatabilirsiniz.
+      <strong>Arama Motoru (OpenSearch) Çalışmıyor:</strong>
+      <code>docker compose up -d opensearch</code> komutu ile servisi başlatabilirsiniz.
     {% else %}
       <strong>Mevzuat İndekslenmemiş:</strong>
       Kural ve disiplin PDF/metin belgelerini <code>python manage.py ingest ...</code> ile sisteme yükleyin.

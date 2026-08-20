@@ -2,7 +2,7 @@ from django.db import models
 
 
 class Document(models.Model):
-    """A source regulation document. The text itself lives in Elasticsearch;
+    """A source regulation document. The text itself lives in OpenSearch;
     this table only tracks what was ingested, when, and from where."""
 
     KURALLAR = "kurallar"

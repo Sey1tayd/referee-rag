@@ -5,7 +5,7 @@ from rag import es_index
 
 
 class Command(BaseCommand):
-    help = "Elasticsearch indeksini olustur (Turkce analyzer + dense_vector)."
+    help = "OpenSearch indeksini olustur (Turkce analyzer + knn_vector)."
 
     def add_arguments(self, parser):
         parser.add_argument("--recreate", action="store_true", help="Var olan indeksi sil ve yeniden olustur.")
@@ -13,8 +13,8 @@ class Command(BaseCommand):
     def handle(self, *args, **opts):
         if not es_index.ping():
             raise SystemExit(
-                f"Elasticsearch'e ulasilamadi: {settings.ES['url']}\n"
-                "  docker compose up -d elasticsearch"
+                f"Arama kumesine ulasilamadi: {settings.ES['url']}\n"
+                "  docker compose up -d opensearch"
             )
         status = es_index.create_index(recreate=opts["recreate"])
         name = es_index.index_name()

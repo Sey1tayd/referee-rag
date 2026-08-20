@@ -23,7 +23,11 @@ COPY . .
 RUN python -c "from sentence_transformers import SentenceTransformer as M; \
     import os; M(os.environ.get('EMBED_MODEL','intfloat/multilingual-e5-base'))"
 
-RUN DJANGO_SECRET_KEY=build python manage.py collectstatic --noinput
+# DJANGO_DEBUG must match the runtime value here -- settings.py picks the
+# staticfiles storage backend (plain vs. manifest/hashed) based on DEBUG, and
+# a mismatch between build-time and run-time leaves the manifest missing
+# entries WhiteNoise then 500s on at request time.
+RUN DJANGO_SECRET_KEY=build DJANGO_DEBUG=0 python manage.py collectstatic --noinput
 
 CMD python manage.py migrate --noinput && \
     gunicorn dys.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --threads 4 --timeout 300

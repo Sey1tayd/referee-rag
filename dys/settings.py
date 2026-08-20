@@ -134,10 +134,15 @@ LLM = {
     "api_key": env("LLM_API_KEY"),
     "model": env("LLM_MODEL"),
     "planner_model": env("PLANNER_MODEL"),
+    # Optional: for reasoning-capable OpenAI-compatible models (e.g. Groq's
+    # gpt-oss family) whose hidden "reasoning" tokens otherwise eat the whole
+    # completion budget before any JSON content is written. Unset by default
+    # so it's a no-op against backends that don't support the field.
+    "reasoning_effort": env("LLM_REASONING_EFFORT"),
 }
 
 RETRIEVAL = {
-    "top_k": env_int("RETRIEVAL_TOP_K", 12),
+    "top_k": env_int("RETRIEVAL_TOP_K", 8),
     "bm25_candidates": env_int("BM25_CANDIDATES", 50),
     "knn_candidates": env_int("KNN_CANDIDATES", 50),
 }
@@ -148,10 +153,9 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": "INFO"},
     "loggers": {
-        # A down ES node logs a full traceback per retry; we handle the failure
-        # ourselves and surface it in the UI.
-        "elastic_transport": {"level": "ERROR"},
-        "elastic_transport.transport": {"level": "ERROR"},
+        # A down search cluster logs a full traceback per retry; we handle the
+        # failure ourselves and surface it in the UI.
+        "opensearch": {"level": "ERROR"},
         "urllib3": {"level": "WARNING"},
     },
 }

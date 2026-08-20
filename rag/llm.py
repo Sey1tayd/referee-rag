@@ -56,6 +56,8 @@ def _openai_chat(messages, model, json_mode, temperature, max_tokens):
     }
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
+    if cfg.get("reasoning_effort"):
+        payload["reasoning_effort"] = cfg["reasoning_effort"]
     headers = {"Content-Type": "application/json"}
     if cfg["api_key"]:
         headers["Authorization"] = f"Bearer {cfg['api_key']}"
@@ -123,17 +125,30 @@ def describe():
     return {"backend": backend, "model": model, "is_stub": backend == "stub"}
 
 
+RATE_LIMIT_RETRIES = 2  # free-tier TPM caps (e.g. Groq's 8000 tok/min) are easy
+RATE_LIMIT_BACKOFF = [5, 15]  # to hit back-to-back; a short retry smooths that over
+
+
 def chat(messages, *, model=None, json_mode=False, temperature=0.1, max_tokens=1200):
     backend = active_backend()
     fn = BACKENDS.get(backend)
     if fn is None:
         raise LLMError(f"Unknown LLM_BACKEND: {backend}")
-    try:
-        return fn(messages, model, json_mode, temperature, max_tokens)
-    except requests.RequestException as exc:
-        raise LLMError(f"{backend} backend unreachable: {exc}") from exc
-    except (KeyError, ValueError) as exc:
-        raise LLMError(f"{backend} returned an unexpected response: {exc}") from exc
+    attempt = 0
+    while True:
+        try:
+            return fn(messages, model, json_mode, temperature, max_tokens)
+        except requests.HTTPError as exc:
+            status = exc.response.status_code if exc.response is not None else None
+            if status == 429 and attempt < RATE_LIMIT_RETRIES:
+                time.sleep(RATE_LIMIT_BACKOFF[attempt])
+                attempt += 1
+                continue
+            raise LLMError(f"{backend} backend unreachable: {exc}") from exc
+        except requests.RequestException as exc:
+            raise LLMError(f"{backend} backend unreachable: {exc}") from exc
+        except (KeyError, ValueError) as exc:
+            raise LLMError(f"{backend} returned an unexpected response: {exc}") from exc
 
 
 def chat_json(messages, **kwargs):

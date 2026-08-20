@@ -7,7 +7,7 @@ through the article-regex heuristic, and still share the same indexing path.
 
 from django.conf import settings
 from django.core.management.base import CommandError
-from elasticsearch.helpers import bulk
+from opensearchpy.helpers import bulk
 
 from . import es_index
 from .embeddings import embed_passages
@@ -26,14 +26,14 @@ def index_chunks(chunks, *, slug, title, doc_type, source_path="", batch=32, std
         raise CommandError("Hicbir parca uretilemedi.")
 
     if not es_index.ping():
-        raise CommandError("Elasticsearch'e ulasilamadi. `docker compose up -d elasticsearch`")
+        raise CommandError("Arama kumesine ulasilamadi. `docker compose up -d opensearch`")
     es_index.create_index()
 
     es = es_index.client()
     # Re-ingesting the same document must not leave stale chunks behind.
     es.delete_by_query(
         index=es_index.index_name(),
-        query={"term": {"doc_slug": slug}},
+        body={"query": {"term": {"doc_slug": slug}}},
         refresh=True,
         conflicts="proceed",
     )

@@ -1,5 +1,5 @@
-"""Tests that run without Elasticsearch or any model -- so the suite stays fast
-and CI stays cheap. ES-dependent paths are covered by faking the client.
+"""Tests that run without OpenSearch or any model -- so the suite stays fast
+and CI stays cheap. Search-dependent paths are covered by faking the client.
 """
 
 from unittest import mock

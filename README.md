@@ -9,7 +9,7 @@ event text
    │
    ├─▶ Agent 1 (planner) ──▶ rulebook vocabulary + 2-4 search queries + doc filter
    │                                   │
-   │                          Elasticsearch (hybrid)
+   │                          OpenSearch (hybrid)
    │                          ├─ BM25   (Turkish analyzer, stemmed + unstemmed)
    │                          └─ kNN    (multilingual-e5 dense vectors)
    │                          └─ RRF fusion in Python
@@ -36,7 +36,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 
 copy .env.example .env                       # Windows
-docker compose up -d elasticsearch
+docker compose up -d opensearch
 python manage.py migrate
 python manage.py es_setup
 ```
@@ -121,17 +121,21 @@ data never to leave your infrastructure.
 
 ---
 
-## Elasticsearch notes
+## OpenSearch notes
 
 - **Turkish analysis** uses two analyzers on every text field: `tr_text`
   (lowercase → stopwords → Turkish stemmer → asciifolding) for recall, and
   `tr_plain` (unstemmed) for terms the stemmer mangles — article numbers,
   fixed phrases like "teknik faul". BM25 searches both.
-- **Hybrid fusion is done in Python**, not by ES's `rrf` retriever, because that
-  retriever is a licensed (Platinum) feature. `rag/retrieval.py::rrf_fuse` keeps
-  this project on the free basic license.
-- **In production**, ES needs ~2GB RAM. On Railway either run the official image
-  as its own service or point `ES_URL` at Elastic Cloud / Bonsai.
+- **Hybrid fusion is done in Python**, not by a built-in `rrf` retriever, so it
+  works the same regardless of which search cluster license/tier is in play.
+  `rag/retrieval.py::rrf_fuse` does the fusion.
+- **We target OpenSearch specifically**, not Elasticsearch: the free hosted
+  tier this project runs on (Bonsai's sandbox) serves OpenSearch, and
+  `elasticsearch-py` v8 refuses to talk to a non-Elastic-branded server.
+- **In production**, the cluster needs ~2GB RAM. On Railway either run the
+  official OpenSearch image as its own service or point `ES_URL` at a hosted
+  OpenSearch (e.g. Bonsai).
 
 ## Chunking
 
