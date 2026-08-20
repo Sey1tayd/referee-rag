@@ -1,0 +1,367 @@
+{
+  "karsilastirma_basligi": "2024 - 2026 FIBA Resmi Basketbol Kuralları Madde Haritası ve Değişiklik Özeti",
+  "toplam_madde_2024": 50,
+  "toplam_madde_2026": 51,
+  "onemli_yenilikler": [
+    {
+      "alan": "Madde 1.1 (Tanımlar)",
+      "degisiklik": "'Komiser' teriminin her durumda aynı zamanda 'Teknik Delege' anlamına geldiği resmi kural metnine eklendi."
+    },
+    {
+      "alan": "Madde 2.5 (Saha Çizgileri)",
+      "degisiklik": "Çizgi ve saha alanı renklerinde yüksek kontrastı korumak şartıyla etkinlik markalama esnekliği getirildi."
+    },
+    {
+      "alan": "Madde 4.3 (Formalar ve Çoraplar)",
+      "degisiklik": "Çorapların görünür olma zorunluluğu kaldırıldı, tüm takım için aynı hakim renkte olma kuralı korundu."
+    },
+    {
+      "alan": "Madde 15 (Atış Halindeki Oyuncu)",
+      "degisiklik": "15.1.2 - 15.1.8 ile hareketli/sıçrayarak ve potaya penetrasyon şutları detaylandırıldı. Çeyrek ve şut saati sonu hariç geri sahadan yapılan atışlar atış hali dışına çıkarıldı. Faul sonrası pas vermenin atış halini bitirdiği kesinleştirildi."
+    },
+    {
+      "alan": "Madde 33.17 (Oyunun Geciktirilmesi)",
+      "degisiklik": "Oyunun geciktirilmesi eylemleri ve uyarı sistemi eklendi."
+    },
+    {
+      "alan": "Madde 36 (Teknik Faul)",
+      "degisiklik": "Kategori 1 (davranışsal/idari) ve Kategori 2 (oyun geciktirme) olarak ayrıldı. Oyuncu diskalifiyesi 2 Kategori 1 teknik, 2 kasti veya 1 Kategori 1 teknik + 1 kasti olarak güncellendi."
+    },
+    {
+      "alan": "Madde 37 (Oyunun Akışını Bozan Faul - Disruptive Foul)",
+      "degisiklik": "YENİ KURAL. Eski sportmenlik dışı faulün taktiksel/hafif boyutu (hızlı hücum durdurma, süre durdurma taktiği, arkadan/yandan açık yol müdahalesi) buraya alındı. Maçtan diskalifiye (GD) birikimine dahil edilmez! Maç kağıdına 'DI' olarak işlenir."
+    },
+    {
+      "alan": "Madde 38 (Kasti Faul - Flagrant Foul)",
+      "degisiklik": "YENİ KURAL. Eski sportmenlik dışı faulün ağır, sert, basketbol dışı ve tehlikeli boyutu buraya alındı. Maçtan diskalifiye (GD) birikimine dahil edilir! Maç kağıdına 'FL' olarak işlenir."
+    },
+    {
+      "alan": "Madde 39-51 (Madde Kayması)",
+      "degisiklik": "Madde 37 ve 38'in ayrılmasıyla Diskalifiye Edici Faul (Madde 39), Kavga (Madde 40), Faul Limitleri (Madde 41), Takım Faulleri (Madde 42), Özel Durumlar (Madde 43), Serbest Atışlar (Madde 44), Düzeltilebilir Hatalar (Madde 45), Hakemler ve Komiser (Madde 46), Başhakem (Madde 47), Hakemler (Madde 48), Sayı Görevlisi (Madde 49), Saat Görevlisi (Madde 50), Şut Saati Görevlisi (Madde 51) olarak birer numara ileri kaydırıldı."
+    },
+    {
+      "alan": "Ek A (Hakem İşaretleri)",
+      "degisiklik": "Oyunun geciktirilmesi uyarısı, Oyunun akışını bozan faul (DI) ve Kasti faul (FL) işaretleri eklendi."
+    },
+    {
+      "alan": "Ek B (Maç Kağıdı)",
+      "degisiklik": "DI, FL, T (Kat 1 ve Kat 2), C, B, BD işaretleri ve diskalifiyeye neden olan faulün daire (yuvarlak) içine alınması kuralı getirildi."
+    },
+    {
+      "alan": "Ek D.5.2 (Takımların Sıralaması)",
+      "degisiklik": "Turnuva eleme turlarında elenen 5-8, 9-12 ve 13-16 sıralama kriterleri (sanal grup, galibiyet ve toplam averaj) eklendi."
+    },
+    {
+      "alan": "Ek F (Anlık Tekrar Sistemi)",
+      "degisiklik": "F.3.2 (son 2 dakikada topu oyuna sokma faulü elden çıkış kontrolü) ve F.3.3 (faul sonrası sayıya giden topa/aksama müdahale kontrolü) eklendi."
+    }
+  ],
+  "madde_eslestirme_tablosu": [
+    {
+      "madde_2026": 1,
+      "madde_2024": 1,
+      "baslik_tr": "Tanımlar",
+      "durum": "Güncellendi"
+    },
+    {
+      "madde_2026": 2,
+      "madde_2024": 2,
+      "baslik_tr": "Saha",
+      "durum": "Güncellendi"
+    },
+    {
+      "madde_2026": 3,
+      "madde_2024": 3,
+      "baslik_tr": "Donanım",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 4,
+      "madde_2024": 4,
+      "baslik_tr": "Takımlar",
+      "durum": "Güncellendi"
+    },
+    {
+      "madde_2026": 5,
+      "madde_2024": 5,
+      "baslik_tr": "Oyuncular: Sakatlanma ve yardım",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 6,
+      "madde_2024": 6,
+      "baslik_tr": "Kaptan: Görevleri ve yetkileri",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 7,
+      "madde_2024": 7,
+      "baslik_tr": "Başantrenör ve birinci yardımcı antrenör: Görevleri ve yetkileri",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 8,
+      "madde_2024": 8,
+      "baslik_tr": "Oyun süresi, berabere skor ve uzatma periyotları",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 9,
+      "madde_2024": 9,
+      "baslik_tr": "Bir çeyreğin, uzatma periyodunun veya oyunun başlaması ve sona ermesi",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 10,
+      "madde_2024": 10,
+      "baslik_tr": "Topun durumu",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 11,
+      "madde_2024": 11,
+      "baslik_tr": "Bir oyuncunun ve hakemin yeri",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 12,
+      "madde_2024": 12,
+      "baslik_tr": "Hava atışı ve sırayla topa sahip olma",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 13,
+      "madde_2024": 13,
+      "baslik_tr": "Topla nasıl oynanır",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 14,
+      "madde_2024": 14,
+      "baslik_tr": "Topun kontrolü",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 15,
+      "madde_2024": 15,
+      "baslik_tr": "Atış halindeki oyuncu",
+      "durum": "Önemli Değişiklik"
+    },
+    {
+      "madde_2026": 16,
+      "madde_2024": 16,
+      "baslik_tr": "Sayı: Ne zaman yapılır ve değeri",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 17,
+      "madde_2024": 17,
+      "baslik_tr": "Topun oyuna sokulması",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 18,
+      "madde_2024": 18,
+      "baslik_tr": "Mola",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 19,
+      "madde_2024": 19,
+      "baslik_tr": "Oyuncu değişikliği",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 20,
+      "madde_2024": 20,
+      "baslik_tr": "Hükmen mağlubiyet",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 21,
+      "madde_2024": 21,
+      "baslik_tr": "Kendiliğinden yenilgi",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 22,
+      "madde_2024": 22,
+      "baslik_tr": "İhlaller",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 23,
+      "madde_2024": 23,
+      "baslik_tr": "Saha dışındaki oyuncu ve saha dışındaki top",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 24,
+      "madde_2024": 24,
+      "baslik_tr": "Dripling",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 25,
+      "madde_2024": 25,
+      "baslik_tr": "Hatalı yürüme",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 26,
+      "madde_2024": 26,
+      "baslik_tr": "3 saniye",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 27,
+      "madde_2024": 27,
+      "baslik_tr": "Yakından savunulan oyuncu",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 28,
+      "madde_2024": 28,
+      "baslik_tr": "8 saniye",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 29,
+      "madde_2024": 29,
+      "baslik_tr": "Şut saati",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 30,
+      "madde_2024": 30,
+      "baslik_tr": "Topun geri sahaya dönmesi",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 31,
+      "madde_2024": 31,
+      "baslik_tr": "Sayıya giden topa müdahale ve aksama müdahale",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 32,
+      "madde_2024": 32,
+      "baslik_tr": "Fauller",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 33,
+      "madde_2024": 33,
+      "baslik_tr": "Temas: Genel ilkeler",
+      "durum": "Güncellendi"
+    },
+    {
+      "madde_2026": 34,
+      "madde_2024": 34,
+      "baslik_tr": "Kişisel faul",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 35,
+      "madde_2024": 35,
+      "baslik_tr": "Karşılıklı faul",
+      "durum": "Korundu"
+    },
+    {
+      "madde_2026": 36,
+      "madde_2024": 36,
+      "baslik_tr": "Teknik faul",
+      "durum": "Önemli Değişiklik"
+    },
+    {
+      "madde_2026": 37,
+      "madde_2024": "YENİ (37)",
+      "baslik_tr": "Oyunun akışını bozan faul (Disruptive foul)",
+      "durum": "YENİ KURAL"
+    },
+    {
+      "madde_2026": 38,
+      "madde_2024": "YENİ (37)",
+      "baslik_tr": "Kasti faul (Flagrant foul)",
+      "durum": "YENİ KURAL"
+    },
+    {
+      "madde_2026": 39,
+      "madde_2024": 38,
+      "baslik_tr": "Diskalifiye edici faul",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 40,
+      "madde_2024": 39,
+      "baslik_tr": "Kavga",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 41,
+      "madde_2024": 40,
+      "baslik_tr": "Oyuncu/Başantrenör faul limitleri ve oyundan diskalifiye",
+      "durum": "Numara Kayması & Güncellendi"
+    },
+    {
+      "madde_2026": 42,
+      "madde_2024": 41,
+      "baslik_tr": "Takım faulleri: Cezası",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 43,
+      "madde_2024": 42,
+      "baslik_tr": "Özel durumlar",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 44,
+      "madde_2024": 43,
+      "baslik_tr": "Serbest atışlar",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 45,
+      "madde_2024": 44,
+      "baslik_tr": "Düzeltilebilir hatalar",
+      "durum": "Numara Kayması & Güncellendi"
+    },
+    {
+      "madde_2026": 46,
+      "madde_2024": 45,
+      "baslik_tr": "Hakemler, masa görevlileri ve komiser",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 47,
+      "madde_2024": 46,
+      "baslik_tr": "Başhakem: Görevleri ve yetkileri",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 48,
+      "madde_2024": 47,
+      "baslik_tr": "Hakemler: Görevleri ve yetkileri",
+      "durum": "Numara Kayması"
+    },
+    {
+      "madde_2026": 49,
+      "madde_2024": 48,
+      "baslik_tr": "Sayı görevlisi ve yardımcı sayı görevlisi: Görevleri",
+      "durum": "Numara Kayması & Güncellendi"
+    },
+    {
+      "madde_2026": 50,
+      "madde_2024": 49,
+      "baslik_tr": "Saat görevlisi: Görevleri",
+      "durum": "Numara Kayması & Güncellendi"
+    },
+    {
+      "madde_2026": 51,
+      "madde_2024": 50,
+      "baslik_tr": "Şut saati görevlisi: Görevleri",
+      "durum": "Numara Kayması"
+    }
+  ]
+}

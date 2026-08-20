@@ -1,0 +1,20 @@
+# --- web ---
+Django>=5.1,<5.2
+python-dotenv>=1.0
+whitenoise>=6.7
+gunicorn>=22.0
+dj-database-url>=2.2
+
+# --- search ---
+elasticsearch>=8.15,<9
+
+# --- embeddings (CPU) ---
+# On Windows/Linux, install the CPU-only torch wheel first to avoid a ~2.5GB CUDA download:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+sentence-transformers>=3.0
+
+# --- ingestion ---
+pypdf>=5.0
+
+# --- llm backends ---
+requests>=2.31

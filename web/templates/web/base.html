@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>{% block title %}DYS — Basketbol Kural &amp; Disiplin Asistanı{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'web/app.css' %}?v={% now 'U' %}">
+  <script defer src="{% static 'web/app.js' %}?v={% now 'U' %}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'web:index' %}">
+      <div class="brand-icon">🏀</div>
+      <div class="brand-title">
+        <strong>DYS</strong>
+        <em>Kural &amp; Disiplin</em>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Ana Menü">
+      <a href="{% url 'web:index' %}" class="{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'history_detail' %}active{% endif %}">
+        <span>Olay Sorgula</span>
+      </a>
+      <a href="{% url 'web:history' %}" class="{% if request.resolver_match.url_name == 'history' %}active{% endif %}">
+        <span>Geçmiş</span>
+      </a>
+      <a href="{% url 'web:status' %}" class="{% if request.resolver_match.url_name == 'status' %}active{% endif %}">
+        <span>Sistem</span>
+      </a>
+    </nav>
+
+    <button type="button" id="theme-toggle" class="btn-theme" title="Temayı Değiştir" aria-label="Temayı Değiştir">
+      <span id="theme-icon">☀️</span>
+    </button>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>Yanıtlar indekslenen kural ve yönetmelik belgelerine dayanır ve resmi bağlayıcı karar niteliğinde değildir.<br>Nihai yetki Türkiye Basketbol Federasyonu yetkili kurullarına ve maç hakemlerine aittir.</p>
+  </footer>
+</body>
+</html>

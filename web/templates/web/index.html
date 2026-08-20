@@ -1,0 +1,293 @@
+{% extends "web/base.html" %}
+
+{% block content %}
+{% if not status.es_up or not status.chunk_total %}
+<div class="alert warn" role="alert">
+  <span style="font-size: 16px;">⚠️</span>
+  <div>
+    {% if not status.es_up %}
+      <strong>Arama Motoru (Elasticsearch) Çalışmıyor:</strong>
+      <code>docker compose up -d elasticsearch</code> komutu ile servisi başlatabilirsiniz.
+    {% else %}
+      <strong>Mevzuat İndekslenmemiş:</strong>
+      Kural ve disiplin PDF/metin belgelerini <code>python manage.py ingest ...</code> ile sisteme yükleyin.
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% if status.llm.is_stub %}
+<div class="alert info" role="alert">
+  <span style="font-size: 16px;">ℹ️</span>
+  <div>
+    <strong>Dil Modeli Stub Modunda:</strong>
+    Arama ve maddeler getirilir, ancak yapay zeka yorumu üretilmez. <code>.env</code> dosyasından model tanımlayabilirsiniz.
+  </div>
+</div>
+{% endif %}
+
+<section class="card form-card">
+  <h1>Müsabaka Olayı Sorgulama</h1>
+  <p class="sub">Olayı doğal dille anlatın; <b>Oyun Kuralları</b> ve <b>Disiplin Yönergesi</b> taranarak gerekçeli karar raporu üretilir.</p>
+
+  <div class="presets-section">
+    <div class="presets-label">
+      <span>⚡ Hızlı Senaryolar</span>
+    </div>
+    <div class="presets-chips">
+      <button type="button" class="preset-chip" data-preset="itiraz">
+        <span>🏀</span>
+        <span>Hakeme İtiraz &amp; Top Fırlatma</span>
+      </button>
+      <button type="button" class="preset-chip" data-preset="kavga">
+        <span>⚠️</span>
+        <span>Topsuz Alanda Kasıtlı Darbe</span>
+      </button>
+      <button type="button" class="preset-chip" data-preset="sure">
+        <span>⏱️</span>
+        <span>Süre &amp; Şut Saati İhlali</span>
+      </button>
+      <button type="button" class="preset-chip" data-preset="disiplin">
+        <span>📋</span>
+        <span>Maç Sonu Hakaret &amp; Rapor</span>
+      </button>
+    </div>
+  </div>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <label for="{{ form.event.id_for_label }}">{{ form.event.label }}</label>
+    {{ form.event }}
+    {% for e in form.event.errors %}<span class="err">⚠️ {{ e }}</span>{% endfor %}
+
+    <details class="extras">
+      <summary>
+        <span>⚙️ Ek Parametreler (İsteğe bağlı)</span>
+      </summary>
+      <div class="grid">
+        {% for f in form %}{% if f.name != 'event' %}
+          <div class="field">
+            <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+            {{ f }}
+          </div>
+        {% endif %}{% endfor %}
+      </div>
+    </details>
+
+    <div class="form-actions">
+      <button type="submit" class="primary">
+        <span>Değerlendir</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </form>
+</section>
+
+{% if result %}
+{% with v=result.verdict %}
+<section class="card verdict-hero">
+  <div class="verdict-head">
+    <h2>Değerlendirme Raporu</h2>
+    <div class="meta">
+      {% if v.guven %}
+        <span class="pill conf-{{ v.guven }}">güven: {{ v.guven }}</span>
+      {% endif %}
+      <span class="pill">{{ result.llm.backend }}{% if result.llm.model %} / {{ result.llm.model }}{% endif %}</span>
+      <span class="pill">{{ result.took_ms }} ms</span>
+      {% if v.sonuc %}
+        <button type="button" class="btn-copy" data-copy="{% if v.ozet %}{{ v.ozet }}&#10;&#10;{% endif %}Sonuç: {{ v.sonuc }}" title="Raporu kopyala">
+          <span>📋</span>
+          <span>Raporu Kopyala</span>
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if v.hata %}
+    <div class="alert error">
+      <span>⛔</span>
+      <div><strong>Model Hatası:</strong> {{ v.hata }}</div>
+    </div>
+  {% endif %}
+
+  {% if v.yetersiz_dayanak %}
+    <div class="alert warn">
+      <span>⚠️</span>
+      <div>
+        Belgelerde bu olayı doğrudan karşılayan yeterli dayanak bulunamadı. Aşağıdaki maddeler en yakın anlamsal eşleşmelerdir.
+      </div>
+    </div>
+  {% endif %}
+
+  {% with n=v.nihai_karar %}
+  {% if n.gerekce or n.durum and n.durum != "belirsiz" %}
+  <div class="final-verdict verdict-{{ n.durum|default:'belirsiz' }}">
+    <div class="final-verdict-badge">
+      {% if n.durum == "dogru" %}<span class="badge ok">✅ HAKEM KARARI DOĞRU</span>
+      {% elif n.durum == "yanlis" %}<span class="badge bad">❌ HAKEM KARARI YANLIŞ</span>
+      {% elif n.durum == "kismen_dogru" %}<span class="badge warn">◐ KISMEN DOĞRU</span>
+      {% else %}<span class="badge neutral">❓ DEĞERLENDİRME</span>
+      {% endif %}
+      {% if n.yapilan_islem %}<span class="final-verdict-subject">{{ n.yapilan_islem }}</span>{% endif %}
+    </div>
+    {% if n.gerekce %}<p class="final-verdict-reason">{{ n.gerekce }}</p>{% endif %}
+    {% if n.dogrusu %}
+    <div class="final-verdict-correct">
+      <strong>Mevzuata Uygun Uygulama:</strong> {{ n.dogrusu }}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  {% if v.ozet %}
+    <p class="lead">{{ v.ozet }}</p>
+  {% endif %}
+
+  {% if v.sonuc %}
+  <div class="block accent">
+    <h3>Sonuç &amp; Uygulama</h3>
+    <p>{{ v.sonuc }}</p>
+  </div>
+  {% endif %}
+
+  {% if v.coklu_durum_analizi %}
+  <div class="block">
+    <h3>Aynı Anda Geçerli Olan Durumlar</h3>
+    {% for d in v.coklu_durum_analizi %}
+      <div class="citation-card">
+        <div class="citation-header">
+          <cite>{{ d.durum|default:"Durum" }}{% if d.madde %} — Madde {{ d.madde }}{% endif %}</cite>
+        </div>
+        <p>{{ d.aciklama }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if v.uygulama_sirasi %}
+  <div class="block">
+    <h3>Uygulama Sırası</h3>
+    <ul class="info-list steps">
+      {% for s in v.uygulama_sirasi %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% with d=v.oyunun_yeniden_baslamasi %}
+  {% if d.top_kimde or d.yer or d.detay %}
+  <div class="block accent restart-block">
+    <h3>Oyunun Yeniden Başlaması</h3>
+    <ul class="info-list">
+      {% if d.top_kimde %}<li><strong>Top kimde:</strong> {{ d.top_kimde }}</li>{% endif %}
+      {% if d.yer %}<li><strong>Yer:</strong> {{ d.yer }}</li>{% endif %}
+      {% if d.detay %}<li><strong>Detay:</strong> {{ d.detay }}</li>{% endif %}
+    </ul>
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  {% if v.oyun_kurali_degerlendirmesi or v.disiplin_degerlendirmesi %}
+  <div class="two-col">
+    {% if v.oyun_kurali_degerlendirmesi %}
+    <div class="compare-card rules">
+      <h3>🏀 Oyun Kuralları</h3>
+      <p>{{ v.oyun_kurali_degerlendirmesi }}</p>
+    </div>
+    {% endif %}
+
+    {% if v.disiplin_degerlendirmesi %}
+    <div class="compare-card discipline">
+      <h3>⚖️ Disiplin Boyutu</h3>
+      <p>{{ v.disiplin_degerlendirmesi }}</p>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if v.olasi_yaptirimlar %}
+  <div class="block">
+    <h3>Olası Yaptırımlar</h3>
+    <ul class="info-list">
+      {% for y in v.olasi_yaptirimlar %}<li>{{ y }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if v.dayanak_maddeler %}
+  <div class="block">
+    <h3>Dayanak Maddeler</h3>
+    {% for d in v.dayanak_maddeler %}
+      <div class="citation-card">
+        <div class="citation-header">
+          <cite>{% if d.belge == 'kurallar' %}🏀 Oyun Kuralları{% elif d.belge == 'yorum' %}📘 Resmi Yorum (OBRI){% else %}⚖️ Disiplin Yönergesi{% endif %} — Madde {{ d.madde }}</cite>
+          <button type="button" class="btn-copy" data-copy="{{ d.alinti }}" title="Alıntıyı kopyala">
+            <span>📋</span>
+            <span>Kopyala</span>
+          </button>
+        </div>
+        <p>{{ d.alinti }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if v.eksik_bilgi %}
+  <div class="block">
+    <h3>Karar İçin Netleşmesi Gerekenler</h3>
+    <ul class="info-list">
+      {% for e in v.eksik_bilgi %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endwith %}
+
+{% if result.hits %}
+<section class="card">
+  <h2>Eşleşen Maddeler <span class="count">{{ result.hits|length }}</span></h2>
+  <p class="sub">Hibrit arama (BM25 + Vektör) sonucu getirilen resmi mevzuat metinleri.</p>
+
+  {% for h in result.hits %}
+  <article class="hit">
+    <div class="hit-head">
+      <span class="tag {{ h.doc_type }}">{% if h.doc_type == 'kurallar' %}Oyun Kuralları{% elif h.doc_type == 'yorum' %}Resmi Yorum{% else %}Disiplin{% endif %}</span>
+      <strong>Madde {{ h.article_no|default:"?" }}</strong>
+      {% if h.heading %}<span class="heading">{{ h.heading }}</span>{% endif %}
+      <span class="spacer"></span>
+      <span class="pill small">{{ h.matched_by }}</span>
+      {% if h.page %}<span class="pill small">s. {{ h.page }}</span>{% endif %}
+      <span class="pill small">rrf {{ h.rrf_score }}</span>
+    </div>
+    {% if h.highlight %}
+      <div class="snippet">{% for frag in h.highlight %}<p>…{{ frag|safe }}…</p>{% endfor %}</div>
+    {% endif %}
+    <details class="article-fulltext">
+      <summary>Madde metnini göster</summary>
+      <pre class="fulltext">{{ h.text }}</pre>
+    </details>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if result.plan %}
+<details class="card debug">
+  <summary class="debug-summary">
+    <span>⚙️ Arama Planı ve Ajan Analiz Detayları</span>
+  </summary>
+  <dl>
+    <dt>Normalize Olay</dt><dd>{{ result.plan.normalized_event }}</dd>
+    <dt>Taraflar</dt><dd>{{ result.plan.actors|join:", "|default:"—" }}</dd>
+    <dt>Anahtar Terimler</dt><dd>{{ result.plan.key_terms|join:", "|default:"—" }}</dd>
+    <dt>Hedef Belgeler</dt><dd>{{ result.plan.target_docs|join:", "|default:"her ikisi" }}</dd>
+    <dt>Arama Sorguları</dt>
+    <dd><ul class="queries">{% for q in result.plan.queries %}<li>{{ q }}</li>{% endfor %}</ul></dd>
+  </dl>
+  {% if result.plan.degraded %}
+    <p class="err" style="margin-top: 10px;">⚠️ Planlayıcı ajan çalışmadı; ham metinle arama yapıldı.</p>
+  {% endif %}
+</details>
+{% endif %}
+{% endif %}
+{% endblock %}

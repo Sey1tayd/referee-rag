@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DYS — Basketbol Kural &amp; Disiplin Asistanı Nasıl Çalışır? (Süper Rehber)</title>
+  <style>
+    /* Apple Design System Variables */
+    :root {
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --card-subtle: #f8f9fa;
+      --border: #e5e5ea;
+      --border-hover: #d2d2d7;
+      --text: #1d1d1f;
+      --text-muted: #6e6e73;
+      --accent: #0071e3;
+      --accent-glow: rgba(0, 113, 227, 0.16);
+      --accent-orange: #f56300;
+      --accent-orange-bg: #fff4ec;
+      --ok: #34c759;
+      --ok-bg: #eafaf0;
+      --purple: #af52de;
+      --purple-bg: #f8f0fc;
+      --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    header.hero-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand span.badge {
+      background: var(--accent-orange-bg);
+      color: var(--accent-orange);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffd1b3;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 32px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Hero Banner */
+    .hero-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero-box h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #1d1d1f 0%, #434346 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-box p {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Navigation Chips */
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .nav-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 150ms ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2.section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3.sub-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      color: var(--text);
+    }
+
+    p { margin-bottom: 14px; color: #333336; }
+    p.lead { font-size: 16px; font-weight: 500; }
+
+    /* Metaphor Story Boxes */
+    .story-box {
+      background: #f0f7ff;
+      border: 1px solid #cce3ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .story-box.orange {
+      background: #fff6ee;
+      border-color: #ffd8bf;
+      border-left-color: var(--accent-orange);
+    }
+    .story-box.green {
+      background: #f0faf2;
+      border-color: #c0ebd0;
+      border-left-color: var(--ok);
+    }
+    .story-box.purple {
+      background: #faf2fc;
+      border-color: #ebd1f5;
+      border-left-color: var(--purple);
+    }
+
+    .story-box strong.tagline {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+    .story-box.orange strong.tagline { color: var(--accent-orange); }
+    .story-box.green strong.tagline { color: #1e7e34; }
+    .story-box.purple strong.tagline { color: var(--purple); }
+
+    /* Interactive Visual Diagram (SVG / Flow) */
+    .diagram-container {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+
+    @media (max-width: 800px) {
+      .pipeline-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-card {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 200ms ease;
+      position: relative;
+    }
+    .step-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-card.agent1 .step-num { background: var(--accent-orange); }
+    .step-card.es .step-num { background: #0071e3; }
+    .step-card.agent2 .step-num { background: var(--purple); }
+    .step-card.verdict .step-num { background: var(--ok); }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Comparison Grid */
+    .two-col-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    @media (max-width: 700px) {
+      .two-col-cards { grid-template-columns: 1fr; }
+    }
+
+    .dual-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: #fafafa;
+    }
+    .dual-box.bm25 { border-top: 3px solid var(--accent-orange); }
+    .dual-box.knn { border-top: 3px solid var(--accent); }
+
+    .dual-box h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Interactive Simulator */
+    .simulator {
+      background: #fdfdfd;
+      border: 2px dashed #d2d2d7;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin: 24px 0;
+    }
+    .sim-button-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sim-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+    .sim-btn:hover, .sim-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .sim-result {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    /* Code Snippets */
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: #ebebf0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #1d1d1f;
+    }
+    pre {
+      background: #1e1e24;
+      color: #f5f5f7;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      overflow-x: auto;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
+    /* Pill Badges */
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .badge-orange { background: #fff0e6; color: #d44d00; border: 1px solid #ffccaa; }
+    .badge-blue { background: #e8f3ff; color: #0066cc; border: 1px solid #b3d7ff; }
+    .badge-green { background: #e8f9ed; color: #1b8738; border: 1px solid #b7ecc3; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-bar">
+    <div class="brand">
+      <span>🏀 DYS Sistem Mimarisi</span>
+      <span class="badge">Eksiksiz Rehber</span>
+    </div>
+    <div style="font-size: 13px; color: var(--text-muted);">
+      12 Yaşında Biri İçin Elasticsearch &amp; Çift Ajanlı RAG Anlatımı
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Hero Introduction -->
+    <div class="hero-box">
+      <h1>Bu Sistem Nasıl Çalışıyor?</h1>
+      <p>Bir basketbol hakemi sahada olan bir olayı kendi cümleleriyle anlattığında, DYS saniyeler içinde binlerce sayfalık resmi yönetmelikleri tarar ve nokta atışı kural maddeleriyle gerekçeli karar üretir.</p>
+      
+      <div class="quick-nav">
+        <a href="#kusbakisi" class="nav-pill">1. Kuşbakışı Akış</a>
+        <a href="#cift-ajan" class="nav-pill">2. Neden 2 Ajan Var?</a>
+        <a href="#elasticsearch" class="nav-pill">3. Elasticsearch Nedir? (Süper Kütüphane)</a>
+        <a href="#bm25-vektor" class="nav-pill">4. BM25 vs Vektör Arama</a>
+        <a href="#rrf-formulu" class="nav-pill">5. RRF Füzyon Puanlaması</a>
+        <a href="#simulator" class="nav-pill">6. Canlı Simülatör</a>
+      </div>
+    </div>
+
+    <!-- BÖLÜM 1: Kuşbakışı Akış -->
+    <section id="kusbakisi" class="card">
+      <h2 class="section-title"><span>🚀</span> 1. Uçtan Uca Sistem Akışı</h2>
+      <p class="lead">Sistem, 4 ana istasyondan geçen bir bilgi treni gibidir:</p>
+
+      <div class="pipeline-grid">
+        <div class="step-card agent1">
+          <div class="step-num">1</div>
+          <div class="step-title">Ajan 1: Tercüman &amp; Planlayıcı</div>
+          <div class="step-desc">
+            Hakemin günlük konuşma dilini ("oyuncu hakeme bağırdı") resmi kural terimlerine ("teknik faul, itiraz") çevirir ve 3-4 farklı arama sorgusu üretir.
+          </div>
+        </div>
+
+        <div class="step-card es">
+          <div class="step-num">2</div>
+          <div class="step-title">Elasticsearch: Süper Kütüphane</div>
+          <div class="step-desc">
+            Hem harf harf kelime araması (BM25) hem de anlam pusulası (Vektör kNN) ile resmi kuralları tarar. İki listeyi RRF ile birleştirir.
+          </div>
+        </div>
+
+        <div class="step-card agent2">
+          <div class="step-num">3</div>
+          <div class="step-title">Ajan 2: Katı Hakim</div>
+          <div class="step-desc">
+            Önüne sadece kütüphaneden getirilen gerçek resmi maddeler konur. Kafasından asla madde uyduramaz; sadece maddelere dayanarak hüküm kurar.
+          </div>
+        </div>
+
+        <div class="step-card verdict">
+          <div class="step-num">4</div>
+          <div class="step-title">Değerlendirme Raporu</div>
+          <div class="step-desc">
+            Oyun Kuralları vs. Disiplin Yönergesi karşılaştırması, olası yaptırımlar, alıntılanan dayanak maddeler ve hakem kararının doğruluğu ekranda gösterilir.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: Neden 2 Ajan Var? -->
+    <section id="cift-ajan" class="card">
+      <h2 class="section-title"><span>🤖</span> 2. Neden Tek Bir Yapay Zeka Değil de 2 Ajan Var?</h2>
+      
+      <div class="story-box orange">
+        <strong class="tagline">Sihirli Kütüphaneci ve Katı Hakim Hikayesi</strong>
+        Eğer tek bir yapay zekaya <i>"Bu olayda ne ceza verilir?"</i> dersen, kural kitabını ezbere bildiğini sanarak <b>var olmayan bir Madde 99</b> uydurabilir (Buna yapay zekada "Halüsinasyon" denir).
+      </div>
+
+      <div class="two-col-cards">
+        <div class="dual-box">
+          <h4><span>🕵️‍♂️</span> Ajan 1 (Arama Dedektifi)</h4>
+          <p style="font-size: 13.5px;">Görevi karar vermek <b>değildir</b>. Sadece hakemin sözlerini resmi kural diliyle eşleştirmek ve kütüphaneden hangi kitapların getirileceğini planlamaktır.</p>
+          <ul style="font-size: 13px; padding-left: 18px; color: var(--text-muted);">
+            <li>"topu fırlattı" &rarr; "sportmenlik dışı davranış"</li>
+            <li>Hedef belgeleri seçer (Oyun Kuralları mı, Disiplin mi?)</li>
+          </ul>
+        </div>
+
+        <div class="dual-box">
+          <h4><span>⚖️</span> Ajan 2 (Hüküm Hakimi)</h4>
+          <p style="font-size: 13.5px;">Koca kural kitabının tamamını görmez! Ona sadece Elasticsearch'in bulup masasına koyduğu <b>resmi maddeler</b> verilir.</p>
+          <ul style="font-size: 13px; padding-left: 18px; color: var(--text-muted);">
+            <li>Maddeler dışından uydurma yapamaz.</li>
+            <li>Her cezanın yanına "Madde 36.1.1" gibi gerçek kanıt yapıştırır.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: Elasticsearch Nedir? (12 Yaşında Biri İçin) -->
+    <section id="elasticsearch" class="card">
+      <h2 class="section-title"><span>🔍</span> 3. Elasticsearch Nedir? (12 Yaşındaki Biri İçin)</h2>
+
+      <div class="story-box">
+        <strong class="tagline">Dev Kütüphane Benzetmesi</strong>
+        Düşün ki önünde 5.000 sayfalık dev bir Basketbol Kanun Kitabı var. Birisi sana <i>"Hakeme su atan seyirci hangi maddeden ceza alır?"</i> diye sordu. Tüm sayfaları tek tek okumaya kalksan 3 saat sürer. <b>Elasticsearch</b>, bu 5.000 sayfayı 0.005 saniyede (göz kırpma hızında) tarayan ışık hızında bir robot fihristtir!
+      </div>
+
+      <h3 class="sub-title">Elasticsearch Bu İşi Nasıl Bu Kadar Hızlı Yapıyor?</h3>
+
+      <div style="display: grid; gap: 14px; margin-top: 12px;">
+        <div style="background: var(--card-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px;">
+          <strong>1. Ters İndeks (Inverted Index) — Kitabın Arkasındaki Sihirli Fihrist</strong>
+          <p style="font-size: 13.5px; margin-top: 6px; color: var(--text-muted);">
+            Elasticsearch belgeleri okurken tüm kelimeleri çıkarır ve bir sözlük hazırlar:<br>
+            <code>"teknik" &rarr; [Madde 36, Madde 38]</code><br>
+            <code>"itiraz" &rarr; [Madde 12, Madde 36]</code><br>
+            Sen "teknik itiraz" aradığında, tüm sayfaları okumak yerine direkt Madde 36'ya zıplar!
+          </p>
+        </div>
+
+        <div style="background: var(--card-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px;">
+          <strong>2. Türkçe Kök Bulucu (Turkish Stemmer) &amp; Karakter Temizliği</strong>
+          <p style="font-size: 13.5px; margin-top: 6px; color: var(--text-muted);">
+            Türkçede ekler çoktur: <i>"faulü", "faulden", "faullerimiz"</i>.<br>
+            Elasticsearch'in içindeki özel Türkçe analizcisi ekleri atar ve hepsini <code>faul</code> köküne eşitler. Ayrıca <i>"İ" &rarr; "i"</i>, <i>"ş" &rarr; "s"</i> gibi harf uyumsuzluklarını çözer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: BM25 vs Vektör (Hibrit Arama) -->
+    <section id="bm25-vektor" class="card">
+      <h2 class="section-title"><span>⚡</span> 4. Neden Sadece Kelime Araması Yetmez? (Hibrit Arama)</h2>
+      <p class="lead">DYS sistemi sadece kelimelere bakmaz; hem <b>Kelime Avcısı (BM25)</b> hem de <b>Anlam Radarı (Vektörler)</b> aynı anda çalışır!</p>
+
+      <div class="two-col-cards">
+        <div class="dual-box bm25">
+          <h4><span class="badge-pill badge-orange">Sol Kol</span> BM25 (Kelime Avcısı)</h4>
+          <p style="font-size: 13.5px;">Birebir kelime ve madde numarası eşleşmelerini yakalar.</p>
+          <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 12.5px;">
+            <b>Güçlü Tarafı:</b> "Madde 37", "Diskalifiye Faul" gibi net terimleri anında bulur.<br>
+            <b>Zayıf Tarafı:</b> Hakem "koç hakeme bağırdı" dediğinde, metinde "bağırdı" kelimesi yoksa (kuralda "sözle itiraz" yazıyorsa) kaçırır!
+          </div>
+        </div>
+
+        <div class="dual-box knn">
+          <h4><span class="badge-pill badge-blue">Sağ Kol</span> Vektör kNN (Anlam Radarı)</h4>
+          <p style="font-size: 13.5px;">Kelimeleri 768 boyutlu bir anlam haritasına yerleştirir.</p>
+          <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 12.5px;">
+            <b>Güçlü Tarafı:</b> "Hakeme bağırdı" ile "Görevliye saygısız sözlü tutum" cümlelerinin anlamca aynı mahallede olduğunu bilir!<br>
+            <b>Zayıf Tarafı:</b> "Madde 37.1" gibi nokta atışı numaraları kaçırabilir.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 5: RRF Füzyon Puanlaması -->
+    <section id="rrf-formulu" class="card">
+      <h2 class="section-title"><span>🧮</span> 5. İki Listeyi Birleştiren Hakem: RRF (Reciprocal Rank Fusion)</h2>
+
+      <div class="story-box purple">
+        <strong class="tagline">İki Farklı Jüriyi Birleştirme Formülü</strong>
+        BM25 puanı 15.4 çıkar; Vektör benzerlik puanı ise 0.88 çıkar. Elmalarla armutlar toplanmaz! İşte bu yüzden <b>RRF Formülü</b> kullanılır: Puanlara değil, <b>sıralamalara</b> bakar!
+      </div>
+
+      <pre>RRF Puanı = 1 / (60 + BM25 Sırası) + 1 / (60 + Vektör Sırası)</pre>
+
+      <p style="font-size: 14px; color: var(--text-muted);">
+        Bir madde hem kelime aramasında 1. sırada hem de anlam aramasında 1. sıradaysa, en yüksek puanı alarak listenin zirvesine yerleşir ve Ajan 2'nin masasına ilk olarak o madde konur!
+      </p>
+    </section>
+
+    <!-- BÖLÜM 6: Canlı İnteraktif Simülatör -->
+    <section id="simulator" class="card">
+      <h2 class="section-title"><span>🎮</span> 6. Canlı İnteraktif Simülatör (Kendin Dene!)</h2>
+      <p>Aşağıdaki hazır olaylardan birini seç ve sistemin arka planda nasıl arama yaptığını adım adım izle:</p>
+
+      <div class="simulator">
+        <div class="sim-button-group">
+          <button class="sim-btn active" onclick="runSim('itiraz')">🏀 Hakeme İtiraz &amp; Top Fırlatma</button>
+          <button class="sim-btn" onclick="runSim('kavga')">🥊 Topsuz Alanda Kasıtlı Dirsek</button>
+          <button class="sim-btn" onclick="runSim('sure')">⏱️ Son Saniye Şut Saati İhlali</button>
+        </div>
+
+        <div id="sim-output" class="sim-result">
+          <!-- JS dynamic content -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>DYS — Basketbol Kural &amp; Disiplin Asistanı Mimari ve Teknik Dokümantasyonu</p>
+  </footer>
+
+  <script>
+    const SIM_DATA = {
+      itiraz: {
+        raw: "4. periyotta oyuncu faul kararına çok kızdı, hakeme bağırıp topu tribüne fırlattı.",
+        agent1: {
+          normalized: "Oyuncunun faul düdüğü sonrası hakem kararına şiddetli itirazı ve topu oyun alanı dışına fırlatması.",
+          terms: ["teknik faul", "hakem kararına itiraz", "topu tribüne atma", "sportmenlik dışı davranış"],
+          target: "Oyun Kuralları & Disiplin Yönergesi",
+          queries: [
+            "hakem kararına itiraz teknik faul",
+            "topu bilerek oyun alanı dışına fırlatma",
+            "disiplin yönergesi hakeme saygısızlık"
+          ]
+        },
+        hits: [
+          { madde: "Madde 36", title: "Teknik Faul", doc: "kurallar", bm25Rank: 1, vecRank: 1, rrf: "0.03279", match: "Her İkisi" },
+          { madde: "Madde 38", title: "Diskalifiye Edici Faul", doc: "kurallar", bm25Rank: 3, vecRank: 2, rrf: "0.03201", match: "Her İkisi" },
+          { madde: "Madde 24", title: "Hakem ve Görevlilere Yönelik Fiiller", doc: "disiplin", bm25Rank: 2, vecRank: 4, rrf: "0.03175", match: "Her İkisi" }
+        ],
+        verdict: {
+          status: "✅ HAKEM KARARI DOĞRU",
+          ozet: "Oyuncunun hakeme yönelik şiddetli itirazı ve topu tribüne fırlatması Oyun Kuralları Madde 36 uyarınca Teknik Faul gerektirir.",
+          ceza: "1 Serbest Atış + Topun Orta Çizgiden Oyuna Sokulması (Oyun Kuralı) & Hakem Raporu halinde Disiplin Kurulu sevki."
+        }
+      },
+      kavga: {
+        raw: "3. periyotta ribaund sonrası oyuncu rakibine topsuz alanda kasten çok sert dirsek attı.",
+        agent1: {
+          normalized: "Topsuz alanda rakip oyuncuya yönelik kasıtlı ve aşırı sert fiziksel müdahale (şiddet eylemi).",
+          terms: ["sportmenlik dışı faul", "diskalifiye edici faul", "kavga ve şiddet eylemleri", "fiziksel temas"],
+          target: "Oyun Kuralları & Disiplin Yönergesi",
+          queries: [
+            "topsuz alanda kasıtlı dirsek sportmenlik dışı faul",
+            "fiziksel şiddet diskalifiye edici faul",
+            "disiplin yönergesi saldırı ve darp"
+          ]
+        },
+        hits: [
+          { madde: "Madde 37", title: "Sportmenlik Dışı Faul", doc: "kurallar", bm25Rank: 1, vecRank: 1, rrf: "0.03279", match: "Her İkisi" },
+          { madde: "Madde 38", title: "Diskalifiye Edici Faul / Şiddet Eylemi", doc: "kurallar", bm25Rank: 2, vecRank: 2, rrf: "0.03226", match: "Her İkisi" },
+          { madde: "Madde 31", title: "Kişilere Saldırı ve Fiili Müdahale", doc: "disiplin", bm25Rank: 4, vecRank: 3, rrf: "0.03150", match: "Her İkisi" }
+        ],
+        verdict: {
+          status: "✅ DİSKALİFİYE / SPORTMENLİK DIŞI FAUL",
+          ozet: "Topsuz alandaki kasti dirsek müdahalesi aşırı sertlik ve niyet durumuna göre Madde 37 (Sportmenlik Dışı) veya Madde 38 (Diskalifiye) kapsamındadır.",
+          ceza: "Diskalifiye halinde derhal soyunma odasına gönderilme + 2 serbest atış ve kenardan top çıkarma."
+        }
+      },
+      sure: {
+        raw: "Maçın son hücumunda şut saati çalarken top havadaydı, basket oldu ama masa saati durdurmadı.",
+        agent1: {
+          normalized: "Şut saati sinyali anında topun elden çıkıp çıkmadığı ve süre bitimi kontrolü.",
+          terms: ["şut saati ihlali", "24 saniye", "dönem sonu atışı", "sayının geçerliliği"],
+          target: "Oyun Kuralları",
+          queries: [
+            "şut saati sinyali top elden çıkış anı",
+            "24 saniye kuralı sayı geçerliliği",
+            "süresi dolan atış kuralları"
+          ]
+        },
+        hits: [
+          { madde: "Madde 29", title: "24 Saniye ve Şut Saati", doc: "kurallar", bm25Rank: 1, vecRank: 1, rrf: "0.03279", match: "Her İkisi" },
+          { madde: "Madde 16", title: "Sayı: Ne Zaman Yapılır ve Değeri", doc: "kurallar", bm25Rank: 2, vecRank: 3, rrf: "0.03201", match: "Her İkisi" }
+        ],
+        verdict: {
+          status: "✅ KURALLARA UYGUN İNCELEME",
+          ozet: "Top şut saati sinyali çalmadan önce oyuncunun elini terk etmişse ve çembere girerse basket geçerlidir (Madde 29).",
+          ceza: "Sinyalden önce elden çıkmışsa basket verilir; çıkmamışsa ihlal çalınır ve top rakibe geçer."
+        }
+      }
+    };
+
+    function runSim(key) {
+      document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const d = SIM_DATA[key];
+      const container = document.getElementById('sim-output');
+
+      container.innerHTML = `
+        <div style="margin-bottom: 14px;">
+          <strong style="color: var(--text-muted); font-size: 11.5px; text-transform: uppercase;">1. Hakemin Girdiği Ham Metin:</strong>
+          <div style="font-size: 14.5px; font-weight: 500; margin-top: 4px; padding: 10px; background: var(--card-subtle); border-radius: 8px;">"${d.raw}"</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+          <div style="background: #fff6ee; border: 1px solid #ffd8bf; padding: 12px; border-radius: 8px; font-size: 13px;">
+            <strong style="color: #d44d00;">🕵️‍♂️ Ajan 1 Planı (Tercüme &amp; Terimler):</strong>
+            <div style="margin-top: 4px;"><b>Normalize:</b> ${d.agent1.normalized}</div>
+            <div style="margin-top: 4px;"><b>Üretilen Terimler:</b> <code>${d.agent1.terms.join(', ')}</code></div>
+          </div>
+          <div style="background: #eef6ff; border: 1px solid #bde0fe; padding: 12px; border-radius: 8px; font-size: 13px;">
+            <strong style="color: #0071e3;">⚡ Elasticsearch Hibrit Araması:</strong>
+            <div style="margin-top: 4px;"><b>3 Farklı Sorgu Çalıştırıldı</b> (BM25 + kNN Vektör)</div>
+            <div style="margin-top: 4px;"><b>Füzyon:</b> RRF Formülü ile en yüksek puanlı ${d.hits.length} madde seçildi.</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <strong style="color: var(--text-muted); font-size: 11.5px; text-transform: uppercase;">2. Kütüphaneden Masaya Getirilen Maddeler (Hits):</strong>
+          <div style="margin-top: 6px; display: grid; gap: 6px;">
+            ${d.hits.map(h => `
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: white; border: 1px solid var(--border); border-radius: 6px; font-size: 13px;">
+                <div>
+                  <span class="badge-pill ${h.doc === 'kurallar' ? 'badge-orange' : 'badge-blue'}">${h.doc === 'kurallar' ? 'Oyun Kuralları' : 'Disiplin'}</span>
+                  <strong>${h.madde}</strong> — ${h.title}
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">
+                  BM25: #${h.bm25Rank} | Vektör: #${h.vecRank} | <b>RRF: ${h.rrf}</b>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div style="background: #eafaf0; border: 1px solid #b8ecc7; padding: 14px; border-radius: 8px;">
+          <strong style="color: #1a7f37;">⚖️ Ajan 2 Nihai Kararı (Gerekçeli &amp; Belgeli):</strong>
+          <div style="font-size: 14px; font-weight: 600; margin: 4px 0;">${d.verdict.status}</div>
+          <div style="font-size: 13.5px; color: #2e3830;">${d.verdict.ozet}</div>
+          <div style="font-size: 12.5px; color: #1a7f37; margin-top: 6px; font-weight: 500;"><b>Uygulama:</b> ${d.verdict.ceza}</div>
+        </div>
+      `;
+    }
+
+    // Run first simulation on load
+    window.addEventListener('DOMContentLoaded', () => {
+      runSim('itiraz');
+    });
+  </script>
+</body>
+</html>

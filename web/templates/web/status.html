@@ -1,0 +1,152 @@
+{% extends "web/base.html" %}
+{% block title %}Sistem Durumu — DYS{% endblock %}
+
+{% block content %}
+<!-- Apple Activity / Metric Cards -->
+<div class="metrics-grid">
+  <div class="metric-card">
+    <span class="metric-title">Arama Motoru (ES)</span>
+    <div class="metric-value">
+      {% if status.es_up %}
+        <span class="dot ok"></span>Aktif
+      {% else %}
+        <span class="dot bad"></span>Bağlantı Yok
+      {% endif %}
+    </div>
+    <span class="metric-sub">{{ status.es_url }}</span>
+  </div>
+
+  <div class="metric-card">
+    <span class="metric-title">İndekslenen Parça</span>
+    <div class="metric-value">
+      <span>{{ status.chunk_total }}</span>
+      <span style="font-size: 13px; font-weight: 500; color: var(--text-secondary);">chunk</span>
+    </div>
+    <span class="metric-sub">İndeks: {{ status.es_index }}</span>
+  </div>
+
+  <div class="metric-card">
+    <span class="metric-title">Aktif Dil Modeli</span>
+    <div class="metric-value" style="font-size: 16px;">
+      {% if status.llm.is_stub %}
+        <span class="dot bad"></span>Stub (Bağlı Değil)
+      {% else %}
+        <span class="dot ok"></span>{{ status.llm.backend }}
+      {% endif %}
+    </div>
+    <span class="metric-sub">{{ status.llm.model|default:"stub-mode" }}</span>
+  </div>
+
+  <div class="metric-card">
+    <span class="metric-title">Vektör Modeli</span>
+    <div class="metric-value" style="font-size: 13.5px; font-family: var(--font-mono);">
+      {{ status.embed_model }}
+    </div>
+    <span class="metric-sub">Anlamsal arama motoru</span>
+  </div>
+</div>
+
+<section class="card">
+  <h1>Sistem &amp; Mevzuat Durumu</h1>
+  <p class="sub">Vektör arama motoru ve mevzuat korpusunun sağlık göstergeleri.</p>
+
+  <table class="status">
+    <tbody>
+      <tr>
+        <th style="width: 220px;">Elasticsearch</th>
+        <td>
+          {% if status.es_up %}
+            <span class="dot ok"></span>Çalışıyor
+          {% else %}
+            <span class="dot bad"></span>Ulaşılamıyor — <code>docker compose up -d elasticsearch</code>
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>Vektör İndeksi</th>
+        <td>
+          <code>{{ status.es_index }}</code> — <strong>{{ status.chunk_total }}</strong> parça kayıtlı
+        </td>
+      </tr>
+      <tr>
+        <th>🏀 Oyun Kuralları</th>
+        <td>
+          {% if status.has_kurallar %}
+            <span class="dot ok"></span><strong>{{ status.chunk_counts.kurallar }}</strong> parça indekslendi
+          {% else %}
+            <span class="dot bad"></span>İndekslenmemiş
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>⚖️ Disiplin Yönergesi</th>
+        <td>
+          {% if status.has_disiplin %}
+            <span class="dot ok"></span><strong>{{ status.chunk_counts.disiplin }}</strong> parça indekslendi
+          {% else %}
+            <span class="dot bad"></span>İndekslenmemiş
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>Yapay Zeka Modeli</th>
+        <td>
+          {% if status.llm.is_stub %}
+            <span class="dot bad"></span>Stub modu
+          {% else %}
+            <span class="dot ok"></span>{{ status.llm.backend }} / <code>{{ status.llm.model }}</code>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+    <h2>İndekslenen Resmi Belgeler</h2>
+    <span class="pill">{{ status.documents|length }} Belge</span>
+  </div>
+
+  <table class="status">
+    <thead>
+      <tr>
+        <th>Belge Başlığı</th>
+        <th>Tür</th>
+        <th>Parça Sayısı</th>
+        <th>İndekslenme Tarihi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in status.documents %}
+      <tr>
+        <td><strong>{{ d.title }}</strong></td>
+        <td>
+          <span class="tag {{ d.doc_type }}">
+            {% if d.doc_type == 'kurallar' %}Oyun Kuralları{% elif d.doc_type == 'yorum' %}Resmi Yorum{% else %}Disiplin{% endif %}
+          </span>
+        </td>
+        <td>{{ d.chunk_count }} chunk</td>
+        <td style="color: var(--muted); font-size: 12px;">{{ d.ingested_at|date:"d.m.Y H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4" class="empty">Henüz indekslenmiş bir resmi belge bulunmuyor.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--panel-border);">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+      <h3 style="margin: 0;">Yeni Belge İndeksleme Komutları</h3>
+      <button type="button" class="btn-copy" data-copy="python manage.py ingest_fiba&#10;python manage.py ingest data/raw/disiplin_yonetmeligi.pdf --doc-type disiplin --title &quot;Disiplin Yönetmeliği&quot;">
+        <span>📋</span>
+        <span>Komutları Kopyala</span>
+      </button>
+    </div>
+    <pre class="fulltext">python manage.py ingest_fiba   # data/*.json: resmi kurallar + OBRI yorumlar + 2026 değişiklik özeti
+python manage.py ingest data/raw/disiplin_yonetmeligi.pdf --doc-type disiplin --title "Disiplin Yönetmeliği"</pre>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "web/base.html" %}
+{% block title %}Geçmiş Sorgular — DYS{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+    <div>
+      <h1>Geçmiş Sorgular</h1>
+      <p class="sub" style="margin-bottom: 0;">Sistemde daha önce değerlendirilen olaylar ve üretilen kararlar.</p>
+    </div>
+    <span class="pill">{{ queries|length }} kayıt</span>
+  </div>
+
+  {% if queries %}
+  <div class="search-bar-wrap">
+    <input type="text" id="history-search" class="search-input" placeholder="🔍 Olay veya karar metnine göre anlık filtrele..." autocomplete="off">
+  </div>
+
+  <table class="status">
+    <thead>
+      <tr>
+        <th style="width: 40%;">Olay</th>
+        <th style="width: 32%;">Karar Özeti</th>
+        <th style="width: 14%;">Model</th>
+        <th style="width: 7%;">Süre</th>
+        <th style="width: 7%;">Tarih</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for q in queries %}
+      <tr>
+        <td>
+          <a href="{% url 'web:history_detail' q.pk %}" title="Detayları görüntüle">
+            <strong>{{ q.event_text|truncatechars:85 }}</strong>
+          </a>
+        </td>
+        <td>
+          <span style="color: var(--text-secondary);">{{ q.verdict.sonuc|default:"—"|truncatechars:65 }}</span>
+        </td>
+        <td>
+          <code class="small">{{ q.llm_backend }}</code>
+        </td>
+        <td>
+          <span class="pill small">{{ q.took_ms }} ms</span>
+        </td>
+        <td style="color: var(--muted); font-size: 12px; white-space: nowrap;">
+          {{ q.created_at|date:"d.m.Y H:i" }}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="empty">
+      <div style="font-size: 36px; margin-bottom: 10px;">📂</div>
+      <p style="margin-bottom: 14px;">Henüz kaydedilmiş bir sorgu bulunmuyor.</p>
+      <a href="{% url 'web:index' %}" class="btn-primary">
+        <span>İlk Sorguyu Yap</span>
+        <span>→</span>
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
